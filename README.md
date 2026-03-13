@@ -1,42 +1,217 @@
-# Loan Approval Predictor
+# Loan Approval Prediction API & Dashboard
 
-A Flask web app for predicting loan approval using a Random Forest model trained on credit risk data.
+A **Machine Learning-powered Flask web application** that predicts whether a loan application will be **approved or rejected** based on applicant financial and demographic information.
 
-## Setup
+The project provides:
 
-1. **Install dependencies:**
+* A **REST API** for loan approval predictions
+* A **web interface** for submitting applicant details
+* A **dashboard API** for displaying dataset statistics
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+This project demonstrates **end-to-end ML deployment**, including model training, serving predictions through an API, and presenting insights through a dashboard.
 
-2. **Train the model** (choose one):
-   - **Option A:** Run the notebook `loan approved data random forest.ipynb` (including the last cell that saves the model)
-   - **Option B:** Run `python train_model.py` (requires the dataset—either place `loan_risk_prediction_dataset.csv` in this folder or have kagglehub configured)
+---
 
-3. **Start the Flask app:**
+# Features
 
-   ```bash
-   python app.py
-   ```
+* Predict **loan approval or rejection**
+* Return **probability of approval and rejection**
+* RESTful **Flask API**
+* Web interface for input submission
+* Dashboard API for dataset statistics
+* Machine Learning model loaded using **joblib**
 
-4. Open **http://localhost:5000** in your browser.
+---
 
-## Features
+# Tech Stack
 
-- **Prediction form:** Enter applicant details (age, income, loan amount, credit score, etc.) and get an approval/rejection prediction with probability.
-- **Dashboard:** View dataset overview—total applications, approved/rejected counts, approval rate, and breakdowns by city, education, and employment type.
+**Backend**
 
-## Project Structure
+* Python
+* Flask
+
+**Machine Learning**
+
+* Scikit-learn
+* Pandas
+* Joblib
+
+**Frontend**
+
+* HTML
+* JavaScript
+* Flask Templates (Jinja2)
+
+---
+
+# Project Structure
 
 ```
-├── app.py              # Flask API
-├── train_model.py      # Model training script
-├── model.joblib        # Saved model (created after training)
-├── dashboard_stats.json # Dashboard data (created after training)
+loan-approval-calculator/
+│
+├── app.py                # Flask API and web server
+├── train_model.py        # Script to train the ML model
+├── model.joblib          # Saved trained model
+├── dashboard_stats.json  # Dataset statistics for dashboard
+│
 ├── templates/
-│   └── index.html      # Prediction form + dashboard
-├── static/css/
-│   └── style.css       # Styling
-└── requirements.txt
+│   └── index.html        # Main web interface
+│
+└── README.md
 ```
+
+---
+
+# Input Features
+
+The prediction model uses the following applicant data:
+
+| Feature         | Description              |
+| --------------- | ------------------------ |
+| Age             | Applicant age            |
+| Income          | Annual income            |
+| LoanAmount      | Requested loan amount    |
+| CreditScore     | Credit score             |
+| YearsExperience | Years of work experience |
+| Gender          | Male / Female            |
+| Education       | Education level          |
+| City            | Applicant city           |
+| EmploymentType  | Salaried / Self-employed |
+
+---
+
+# API Endpoints
+
+## Predict Loan Approval
+
+**Endpoint**
+
+```
+POST /api/predict
+```
+
+**Request Body (JSON)**
+
+```json
+{
+  "age": 30,
+  "income": 60000,
+  "loan_amount": 20000,
+  "credit_score": 720,
+  "years_experience": 5,
+  "gender": "Male",
+  "education": "Bachelors",
+  "city": "New York",
+  "employment_type": "Salaried"
+}
+```
+
+**Response**
+
+```json
+{
+  "prediction": 1,
+  "approved": true,
+  "probability_approved": 0.82,
+  "probability_rejected": 0.18
+}
+```
+
+---
+
+## Dashboard Statistics
+
+**Endpoint**
+
+```
+GET /api/dashboard
+```
+
+Returns dataset statistics used for visualization in the dashboard.
+
+---
+
+# Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/yourusername/loan-approval-calculator.git
+cd loan-approval-calculator
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Train the model
+
+```bash
+python train_model.py
+```
+
+This generates:
+
+```
+model.joblib
+dashboard_stats.json
+```
+
+### 4. Run the Flask server
+
+```bash
+python app.py
+```
+
+The application will start at:
+
+```
+http://localhost:5000
+```
+
+---
+
+# Example Workflow
+
+1. Start the Flask server
+2. Open the web interface
+3. Enter applicant financial information
+4. Submit the form
+5. The API returns a **loan approval prediction and probability**
+
+---
+
+# Future Improvements
+
+* Add **data visualizations to dashboard**
+* Improve **model accuracy**
+* Add **Docker deployment**
+* Deploy API to **cloud (AWS / Render / Railway)**
+* Implement **authentication and logging**
+
+---
+
+# Learning Goals
+
+This project demonstrates:
+
+* Deploying **Machine Learning models with Flask**
+* Building **REST APIs**
+* Handling **JSON requests and responses**
+* Using **joblib for model serialization**
+* Integrating **ML predictions with a web interface**
+
+---
+
+# License
+
+This project is licensed under the **MIT License**.
+
+---
+
+# Author
+Richard shaw
+Developed as part of a **Machine Learning + Backend API project** to demonstrate production-style ML deployment.
+
