@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval Predictor | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>Loan Approval Predictor</h1>
+            <p class="subtitle">AI-powered credit risk assessment</p>
+        </header>
+
+        <main class="main">
+            <section class="prediction-section card">
+                <h2>Predict Loan Approval</h2>
+                <form id="predictForm" class="predict-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="18" max="69" value="35" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="income">Annual Income ($)</label>
+                            <input type="number" id="income" name="income" min="0" step="1000" value="50000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loan_amount">Loan Amount ($)</label>
+                            <input type="number" id="loan_amount" name="loan_amount" min="0" step="1000" value="20000"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="credit_score">Credit Score</label>
+                            <input type="number" id="credit_score" name="credit_score" min="300" max="850" value="650"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="years_experience">Years of Experience</label>
+                            <input type="number" id="years_experience" name="years_experience" min="0" max="39"
+                                value="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="education">Education</label>
+                            <select id="education" name="education">
+                                <option value="High School">High School</option>
+                                <option value="Bachelors" selected>Bachelors</option>
+                                <option value="Masters">Masters</option>
+                                <option value="PhD">PhD</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <select id="city" name="city">
+                                <option value="New York">New York</option>
+                                <option value="Chicago">Chicago</option>
+                                <option value="Houston">Houston</option>
+                                <option value="San Francisco">San Francisco</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="employment_type">Employment Type</label>
+                            <select id="employment_type" name="employment_type">
+                                <option value="Salaried">Salaried</option>
+                                <option value="Self-Employed">Self-Employed</option>
+                                <option value="Unemployed">Unemployed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="predictBtn">Get Prediction</button>
+                </form>
+                <div id="predictionResult" class="prediction-result hidden"></div>
+            </section>
+
+            <section class="dashboard-section">
+                <h2>Dataset Overview</h2>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card stat-total">
+                        <span class="stat-value" id="statTotal">—</span>
+                        <span class="stat-label">Total Applications</span>
+                    </div>
+                    <div class="stat-card stat-approved">
+                        <span class="stat-value" id="statApproved">—</span>
+                        <span class="stat-label">Approved</span>
+                    </div>
+                    <div class="stat-card stat-rejected">
+                        <span class="stat-value" id="statRejected">—</span>
+                        <span class="stat-label">Rejected</span>
+                    </div>
+                    <div class="stat-card stat-rate">
+                        <span class="stat-value" id="statRate">—</span>
+                        <span class="stat-label">Approval Rate</span>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="card chart-card">
+                        <h3>By City</h3>
+                        <div class="chart-table" id="cityChart"></div>
+                    </div>
+                    <div class="card chart-card">
+                        <h3>By Education</h3>
+                        <div class="chart-table" id="educationChart"></div>
+                    </div>
+                    <div class="card chart-card">
+                        <h3>By Employment Type</h3>
+                        <div class="chart-table" id="employmentChart"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Loan Approval Predictor • Random Forest Model • Trained on Credit Risk Dataset</p>
+        </footer>
+    </div>
+
+    <script>
+        const predictForm = document.getElementById('predictForm');
+        const predictionResult = document.getElementById('predictionResult');
+        const predictBtn = document.getElementById('predictBtn');
+
+        predictForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            predictBtn.disabled = true;
+            predictBtn.textContent = 'Predicting...';
+            predictionResult.classList.add('hidden');
+
+            const formData = {
+                age: parseInt(document.getElementById('age').value),
+                income: parseFloat(document.getElementById('income').value),
+                loan_amount: parseFloat(document.getElementById('loan_amount').value),
+                credit_score: parseFloat(document.getElementById('credit_score').value),
+                years_experience: parseInt(document.getElementById('years_experience').value),
+                gender: document.getElementById('gender').value,
+                education: document.getElementById('education').value,
+                city: document.getElementById('city').value,
+                employment_type: document.getElementById('employment_type').value,
+            };
+
+            try {
+                const res = await fetch('/api/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData),
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.error || 'Prediction failed');
+                }
+
+                predictionResult.innerHTML = `
+                    <div class="result ${data.approved ? 'approved' : 'rejected'}">
+                        <span class="result-badge">${data.approved ? '✓ Approved' : '✗ Rejected'}</span>
+                        <p class="result-prob">Probability: ${(data.probability_approved * 100).toFixed(1)}% approved</p>
+                    </div>
+                `;
+                predictionResult.classList.remove('hidden');
+            } catch (err) {
+                predictionResult.innerHTML = `<div class="result error"><span>Error: ${err.message}</span></div>`;
+                predictionResult.classList.remove('hidden');
+            }
+
+            predictBtn.disabled = false;
+            predictBtn.textContent = 'Get Prediction';
+        });
+
+        async function loadDashboard() {
+            try {
+                const res = await fetch('/api/dashboard');
+                const data = await res.json();
+
+                if (!res.ok) throw new Error(data.error || 'Failed to load');
+
+                document.getElementById('statTotal').textContent = data.total?.toLocaleString() ?? '—';
+                document.getElementById('statApproved').textContent = data.approved?.toLocaleString() ?? '—';
+                document.getElementById('statRejected').textContent = data.rejected?.toLocaleString() ?? '—';
+                document.getElementById('statRate').textContent = (data.approval_rate ?? '—') + '%';
+
+                function renderTable(items, containerId, categoryKey) {
+                    if (!items || !items.length) return;
+                    const html = `
+                        <table>
+                            <thead>
+                                <tr><th>Category</th><th>Approved</th><th>Total</th><th>Rate</th></tr>
+                            </thead>
+                            <tbody>
+                                ${items.map(i => `
+                                    <tr>
+                                        <td>${i[categoryKey] ?? '—'}</td>
+                                        <td>${i.approved ?? 0}</td>
+                                        <td>${i.total ?? 0}</td>
+                                        <td><span class="rate-badge">${i.approval_rate ?? 0}%</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    document.getElementById(containerId).innerHTML = html;
+                }
+
+                renderTable(data.by_city, 'cityChart', 'City');
+                renderTable(data.by_education, 'educationChart', 'Education');
+                renderTable(data.by_employment, 'employmentChart', 'EmploymentType');
+            } catch (err) {
+                document.getElementById('statsGrid').innerHTML = `<p class="error-msg">Dashboard data unavailable. Run train_model.py first.</p>`;
+            }
+        }
+
+        loadDashboard();
+    </script>
+</body>
+
+</html>

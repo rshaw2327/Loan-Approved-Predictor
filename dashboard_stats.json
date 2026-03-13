@@ -1,0 +1,78 @@
+{
+  "total": 4802,
+  "approved": 1104,
+  "rejected": 3698,
+  "approval_rate": 23.0,
+  "by_city": [
+    {
+      "City": "Chicago",
+      "approved": 292,
+      "total": 1248,
+      "approval_rate": 23.4
+    },
+    {
+      "City": "Houston",
+      "approved": 258,
+      "total": 1184,
+      "approval_rate": 21.8
+    },
+    {
+      "City": "New York",
+      "approved": 264,
+      "total": 1155,
+      "approval_rate": 22.9
+    },
+    {
+      "City": "San Francisco",
+      "approved": 290,
+      "total": 1215,
+      "approval_rate": 23.9
+    }
+  ],
+  "by_education": [
+    {
+      "Education": "Bachelors",
+      "approved": 263,
+      "total": 1220,
+      "approval_rate": 21.6
+    },
+    {
+      "Education": "High School",
+      "approved": 261,
+      "total": 1185,
+      "approval_rate": 22.0
+    },
+    {
+      "Education": "Masters",
+      "approved": 279,
+      "total": 1198,
+      "approval_rate": 23.3
+    },
+    {
+      "Education": "PhD",
+      "approved": 301,
+      "total": 1199,
+      "approval_rate": 25.1
+    }
+  ],
+  "by_employment": [
+    {
+      "EmploymentType": "Salaried",
+      "approved": 510,
+      "total": 1542,
+      "approval_rate": 33.1
+    },
+    {
+      "EmploymentType": "Self-Employed",
+      "approved": 544,
+      "total": 1661,
+      "approval_rate": 32.8
+    },
+    {
+      "EmploymentType": "Unemployed",
+      "approved": 50,
+      "total": 1599,
+      "approval_rate": 3.1
+    }
+  ]
+}
